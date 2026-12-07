@@ -1,0 +1,222 @@
+/* ===== Experiences page ===== */
+
+.experiences {
+  --car-w: clamp(210px, 24vw, 300px);   /* one knob for train size */
+
+  position: relative;
+  min-height: 100svh;
+  box-sizing: border-box;
+  background: #00B2FF;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: clamp(3.5rem, 10vh, 7rem);
+  font-family: Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: #000;
+}
+
+.back-link {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.5rem;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+.back-link {
+  transition: transform 0.2s ease, text-shadow 0.2s ease;
+}
+.back-link:focus-visible {
+  transform: scale(1.12);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.9), 0 0 24px rgba(255, 255, 255, 0.6);
+  outline: none;
+}
+@media (hover: hover) {
+  .back-link:hover {
+    transform: scale(1.12);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.9), 0 0 24px rgba(255, 255, 255, 0.6);
+  }
+}
+
+/* ----- the three grey job cards ----- */
+.job-list {
+  width: min(980px, 90vw);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.job-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 2rem 0.6rem 1rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: #d9d9d9;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+.job-card:focus-visible { background: #e6e6e6; transform: scale(1.025); }
+@media (hover: hover) {
+  .job-card:hover { background: #e6e6e6; transform: scale(1.025); }
+}
+.job-card:focus-visible,
+.car:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.job-text { display: flex; flex-direction: column; }
+.job-title {
+  font-size: clamp(1.3rem, 3vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.job-role {
+  font-size: clamp(0.85rem, 1.7vw, 1.25rem);
+  font-weight: 600;
+}
+.job-dates {
+  font-size: clamp(0.9rem, 2vw, 1.6rem);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .job-card { flex-direction: column; align-items: flex-start; gap: 0.2rem; padding-right: 1rem; }
+}
+
+/* ----- train + bridge, pushed to the bottom of the page ----- */
+.rail {
+  margin-top: auto;     /* eats the free space, so the train hugs the bottom */
+  padding-top: 1rem;   /* the rest of the gap is headroom inside .train */
+  width: 100%;
+}
+
+.train {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;           /* hide the scrollbar; it's drag/swipe/wheel */
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  position: relative;
+  z-index: 1;
+  /* a scroll box clips vertically too, so leave headroom for cars that grow on hover */
+  padding-top: 2.5rem;
+  margin-bottom: -4px;             /* wheels overlap the deck a touch */
+}
+.train::-webkit-scrollbar { display: none; }
+.train:active { cursor: grabbing; }
+
+.car {
+  position: relative;
+  flex: none;
+  width: var(--car-w);
+  margin-right: calc(var(--car-w) * -0.02);   /* couplings touch the next car */
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.car { transform-origin: 50% 100%; }   /* grow upward from the track */
+.car:focus-visible { transform: scale(1.07); z-index: 1; }
+@media (hover: hover) {
+  .car:hover { transform: scale(1.07); z-index: 1; }
+}
+
+.car-body { display: block; width: 100%; height: auto; }
+
+/* centre of the dark box in train.svg: x 48%, y 37.5% of the whole image */
+.car-logo {
+  position: absolute;
+  left: 48%;
+  top: 37.5%;
+  transform: translate(-50%, -50%);
+  height: 56%;
+  width: auto;
+  max-width: 60%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.car-logo.badge { aspect-ratio: 1; border-radius: 50%; background: #fff; padding: 5%; box-sizing: border-box; }
+.car-logo.round { aspect-ratio: 1; border-radius: 50%; }
+
+.bridge {
+  aspect-ratio: 1280 / 110;   /* tracks.svg's shape, so it scales with the width */
+  background: url('../../assets/tracks.svg') no-repeat top center / 100% auto;
+}
+
+/* ===== modal ===== */
+.modal {
+  width: min(800px, 92vw);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #000;
+  font-family: Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+  overflow: visible;
+}
+/* open animation: panel grows in while the backdrop fades */
+.modal[open] { animation: modal-pop 0.25s ease-out; }
+.modal[open]::backdrop { animation: backdrop-fade 0.25s ease-out; }
+@keyframes modal-pop { from { opacity: 0; transform: scale(0.88); } to { opacity: 1; transform: scale(1); } }
+@keyframes backdrop-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* the dimmed, bluish overlay seen in the mockup */
+.modal::backdrop { background: rgba(0, 20, 40, 0.65); }
+
+.modal-panel {
+  position: relative;
+  box-sizing: border-box;
+  min-height: min(500px, 80svh);
+  max-height: 85svh;
+  overflow-y: auto;
+  padding: 2.25rem clamp(1.5rem, 6vw, 3.75rem) 2.5rem;
+  border-radius: 2.5rem;
+  background: #d9d9d9;
+  font-weight: 600;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+}
+
+.modal-close {
+  position: absolute;
+  top: 1.2rem;
+  right: 2rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.modal-close:focus-visible { outline: 3px solid #00B2FF; border-radius: 4px; }
+
+.modal-title {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #000;
+}
+@media (max-width: 600px) {
+  .modal-panel { padding-top: 3.5rem; }   /* title sits below the X instead of under it */
+  .modal-close { top: 0.8rem; right: 1.25rem; }
+}
+.modal-sub { margin: 0.1rem 0 2rem; text-align: center; }
+.modal-summary { margin-bottom: 1.5rem; }
+.modal-heading { margin: 0; font: inherit; }
+.modal-panel ul { margin: 0; padding-left: 1.6rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .job-card, .car, .back-link { transition: none; }
+  .modal[open], .modal[open]::backdrop { animation: none; }
+}
