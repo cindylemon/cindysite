@@ -52,7 +52,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 0.5rem 2rem 0.6rem 1rem;
+  padding: 0.4rem 2rem 0.5rem 1rem;
   border: 0;
   border-radius: 1.25rem;
   background: #d9d9d9;
@@ -71,16 +71,16 @@
 
 .job-text { display: flex; flex-direction: column; }
 .job-title {
-  font-size: clamp(1.3rem, 3vw, 2.1rem);
+  font-size: clamp(1.1rem, 2.5vw, 1.75rem);
   font-weight: 700;
   line-height: 1.1;
 }
 .job-role {
-  font-size: clamp(0.85rem, 1.7vw, 1.25rem);
+  font-size: clamp(0.75rem, 1.4vw, 1.05rem);
   font-weight: 600;
 }
 .job-dates {
-  font-size: clamp(0.9rem, 2vw, 1.6rem);
+  font-size: clamp(0.8rem, 1.7vw, 1.3rem);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -182,7 +182,7 @@
   border-radius: 2.5rem;
   background: #d9d9d9;
   font-weight: 600;
-  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-size: clamp(0.9rem, 1.7vw, 1.15rem);
 }
 
 .modal-close {
@@ -202,7 +202,7 @@
 .modal-title {
   margin: 0;
   text-align: center;
-  font-size: clamp(2rem, 5vw, 3rem);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
   font-weight: 700;
   line-height: 1.1;
   color: #000;
@@ -214,6 +214,8 @@
 .modal-sub { margin: 0.1rem 0 2rem; text-align: center; }
 .modal-summary { margin-bottom: 1.5rem; }
 .modal-heading { margin: 0; font: inherit; }
+.modal-position + .modal-position { margin-top: 1.25rem; }
+.modal-position .modal-heading { font-weight: bold; }
 .modal-panel ul { margin: 0; padding-left: 1.6rem; }
 
 @media (prefers-reduced-motion: reduce) {

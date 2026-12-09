@@ -34,12 +34,30 @@ function ExperienceModal({ item, onClose }) {
           X
         </button>
         <h2 id="modal-title" className="modal-title">{item.title}</h2>
-        <p className="modal-sub">{item.role}, {item.dates}</p>
-        <p className="modal-summary">{item.summary}</p>
-        <h3 className="modal-heading">Responsibilities:</h3>
-        <ul>
-          {item.responsibilities.map((r) => <li key={r}>{r}</li>)}
-        </ul>
+        {item.positions ? (
+          // several roles at one org: overall span up top, then one block per role
+          <>
+            <p className="modal-sub">{item.dates}</p>
+            <p className="modal-summary" dangerouslySetInnerHTML={{ __html: item.summary }} />
+            {item.positions.map((p) => (
+              <section key={p.role} className="modal-position">
+                <h3 className="modal-heading">{p.role}, {p.dates}</h3>
+                <ul>
+                  {p.responsibilities.map((r) => <li key={r} dangerouslySetInnerHTML={{ __html: r }} />)}
+                </ul>
+              </section>
+            ))}
+          </>
+        ) : (
+          <>
+            <p className="modal-sub">{item.role}, {item.dates}</p>
+            <p className="modal-summary" dangerouslySetInnerHTML={{ __html: item.summary }} />
+            <h3 className="modal-heading">Responsibilities:</h3>
+            <ul>
+              {item.responsibilities.map((r) => <li key={r} dangerouslySetInnerHTML={{ __html: r }} />)}
+            </ul>
+          </>
+        )}
       </div>
     </dialog>
   )
