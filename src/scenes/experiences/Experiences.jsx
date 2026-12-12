@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import trainCar from '../../assets/train.svg'
 import { jobs, clubs } from './data.js'
+import BackLink from '../shared/BackLink.jsx'
 import './Experiences.css'
 
 const SPEED = 35 // train auto-scroll speed, px per second (lower = slower)
@@ -200,7 +200,7 @@ export default function Experiences() {
 
   return (
     <div className="experiences">
-      <Link to="/" className="back-link">← back</Link>
+      <BackLink />
 
       <div className="job-list">
         {jobs.map((job) => (
