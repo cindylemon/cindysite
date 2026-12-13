@@ -6,7 +6,7 @@
   position: relative;
   min-height: 100svh;
   box-sizing: border-box;
-  background: #00B2FF;
+  background: #51829C;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -174,7 +174,7 @@
   line-height: 1;
   cursor: pointer;
 }
-.modal-close:focus-visible { outline: 3px solid #00B2FF; border-radius: 4px; }
+.modal-close:focus-visible { outline: 3px solid #51829C; border-radius: 4px; }
 
 .modal-title {
   margin: 0;

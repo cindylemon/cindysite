@@ -2,11 +2,11 @@
    Tweak the look of every "page" scene from the variables below. */
 
 .scene-page {
-  --page-bg: #00B2FF;
+  --page-bg: #51829C;
   --card-bg: #d9d9d9;
   --card-bg-hover: #e6e6e6;
   --text: #000;
-  --accent: #00B2FF;          /* links, active filter */
+  --accent: #51829C;          /* links, active filter */
 
   position: relative;
   min-height: 100svh;

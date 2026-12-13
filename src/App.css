@@ -1,5 +1,5 @@
 .page {
-  background-color: #00B2FF;
+  background-color: #51829C;
   width: 100%;
 }
 
@@ -82,12 +82,6 @@
   font-size: 2.5cqw;
 }
 
-@media (max-width: 700px) {
-  .info-link {
-    display: none;
-  }
-}
-
 /* screen 2: about / experiences / projects */
 .main-links {
   position: absolute;
@@ -129,4 +123,34 @@
 @media (prefers-reduced-motion: reduce) {
   .top-links a,
   .main-links a { transition: none; }
+}
+
+/* phones: lighthouse hugs the left edge, text gets the free space to its right and is bigger */
+@media (max-width: 700px) {
+  .info-link {
+    display: none;
+  }
+
+  .lighthouse-img {
+    left: 4%;
+  }
+
+  .title-block,
+  .main-links {
+    left: 50%;
+    right: 3%;
+  }
+
+  .title-block { top: 38%; }
+  .name { font-size: 11cqw; }
+  .top-links { font-size: 4.5cqw; gap: 4cqw; margin-top: 1cqw; }
+
+  .main-links { font-size: 7cqw; top: 28%; }
+
+  .thanks {
+    left: 50%;
+    right: 3%;
+    text-align: center;
+    font-size: 7cqw;
+  }
 }
