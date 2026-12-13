@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { clubs } from './scenes/experiences/data.js'
 import trainCar from './assets/train.svg'
@@ -10,11 +9,14 @@ import './App.css'
 
 
 export default function Lighthouse() {
-  // warm the cache with the experiences-page images while the visitor is on the homepage
-  useEffect(() => {
+  // warm the cache with the experiences-page images, but only once the lighthouse
+  // has finished loading so they never compete with it
+  const preloadExperiences = () => {
     const urls = [trainCar, ...clubs.map((c) => c.logo)]
-    urls.forEach((u) => { new Image().src = u })
-  }, [])
+    const go = () => urls.forEach((u) => { new Image().src = u })
+    if ('requestIdleCallback' in window) requestIdleCallback(go)
+    else setTimeout(go, 500)
+  }
 
   // plain href="#menu" would change the HashRouter route, so scroll manually
   const scrollToMenu = (e) => {
@@ -26,7 +28,7 @@ export default function Lighthouse() {
     <div className="page">
       <div className="scene">
         <img src={ground} alt="the rocks and the water" className="layer ground-img" />
-        <img src={lighthouse} alt="A red and white lighthouse" className="layer lighthouse-img" />
+        <img src={lighthouse} alt="A red and white lighthouse" className="layer lighthouse-img" onLoad={preloadExperiences} fetchPriority="high" />
         <img src={minion} alt="minion swimming in the water" className='layer minion-img' />
         {/* water rippling out of the minion? */}
 
