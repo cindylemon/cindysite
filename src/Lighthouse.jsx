@@ -1,4 +1,7 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { clubs } from './scenes/experiences/data.js'
+import trainCar from './assets/train.svg'
 import lighthouse from './assets/lighthouse.svg'
 import ground from './assets/ground.png'
 import resume from './assets/CindyWuResumeS27.pdf'
@@ -7,6 +10,12 @@ import './App.css'
 
 
 export default function Lighthouse() {
+  // warm the cache with the experiences-page images while the visitor is on the homepage
+  useEffect(() => {
+    const urls = [trainCar, ...clubs.map((c) => c.logo)]
+    urls.forEach((u) => { new Image().src = u })
+  }, [])
+
   // plain href="#menu" would change the HashRouter route, so scroll manually
   const scrollToMenu = (e) => {
     e.preventDefault()

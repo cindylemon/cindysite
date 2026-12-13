@@ -186,7 +186,7 @@ function Train({ paused, onSelect }) {
             aria-label={club.title}
           >
             <img className="car-body" src={trainCar} alt="" width="315" height="176" draggable="false" />
-            <img className={`car-logo${club.round ? ' round' : ''}${club.badge ? ' badge' : ''}`} src={club.logo} alt="" draggable="false" />
+            <img className={`car-logo${club.round ? ' round' : ''}${club.badge ? ' badge' : ''}`} src={club.logo} alt="" decoding="async" draggable="false" />
           </button>
         )),
       )}
